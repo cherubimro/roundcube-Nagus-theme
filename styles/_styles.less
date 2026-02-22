@@ -1,0 +1,214 @@
+/**
+ * Nagus skin — Ferengi aesthetic overrides
+ *
+ * Opulent gold trim, pill-shaped buttons, gold shimmer animation,
+ * warm amber glow effects, luxurious login page.
+ * Imported automatically via @import (optional) "_styles" in styles.less.
+ */
+
+// ---------------------------------------------------------------------------
+// Gold shimmer — subtle gold gradient sweep on primary buttons
+// ---------------------------------------------------------------------------
+@keyframes latinum-shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+// ---------------------------------------------------------------------------
+// Opulent pill-shaped buttons — rounded, uppercase, gold gradients
+// ---------------------------------------------------------------------------
+.btn:not(.btn-icon) {
+    border-radius: 20px;
+    padding-left: 1.4em;
+    padding-right: 1.4em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    border: 1px solid fadeout(@color-main, 60%);
+}
+
+.btn-primary:not(.btn-icon) {
+    background: linear-gradient(135deg, @color-main 0%, lighten(@color-main, 12%) 50%, @color-main 100%);
+    background-size: 200% auto;
+    animation: latinum-shimmer 3s ease-in-out infinite;
+    border-color: darken(@color-main, 10%);
+}
+
+// ---------------------------------------------------------------------------
+// Gold trim headers / footers — warm glow border
+// ---------------------------------------------------------------------------
+#layout > .header,
+#layout > div > .header {
+    border-bottom: 1px solid @color-main;
+    box-shadow: 0 1px 8px fadeout(@color-main, 75%);
+}
+
+#layout > .footer,
+#layout > div > .footer {
+    border-top: 1px solid @color-main;
+    box-shadow: 0 -1px 8px fadeout(@color-main, 75%);
+}
+
+// ---------------------------------------------------------------------------
+// Task menu — left gold bar on selected + warm gradient sweep
+// ---------------------------------------------------------------------------
+#taskmenu {
+    a.button.selected {
+        border-left: 3px solid @color-main;
+        background: linear-gradient(90deg, fadeout(@color-main, 85%) 0%, transparent 100%);
+    }
+
+    a.button:hover {
+        background: linear-gradient(90deg, fadeout(@color-main, 88%) 0%, transparent 100%);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Gold glow on focus — inputs get warm amber box-shadow
+// ---------------------------------------------------------------------------
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus {
+    box-shadow: 0 0 0 2px fadeout(@color-main, 75%), 0 0 10px fadeout(@color-main, 65%) !important;
+    outline: none;
+}
+
+.btn-primary:focus,
+.btn-primary:active {
+    box-shadow: 0 0 0 2px fadeout(@color-main, 55%), 0 0 14px fadeout(@color-main, 45%) !important;
+}
+
+// ---------------------------------------------------------------------------
+// Selected list items — warm inset glow
+// ---------------------------------------------------------------------------
+.listing li.selected,
+table.listing tr.selected td,
+.messagelist tr.selected td {
+    box-shadow: inset 0 0 14px fadeout(@color-main, 85%);
+}
+
+// ---------------------------------------------------------------------------
+// Login page — opulent presentation with radial gold gradient
+// ---------------------------------------------------------------------------
+.task-login #layout-content {
+    background:
+        linear-gradient(to bottom, fadeout(#0f0c08, 20%), fadeout(#0f0c08, 40%), fadeout(#0f0c08, 10%)),
+        url('../images/gold-bars.jpg') center / cover no-repeat;
+}
+
+.task-login #logo {
+    filter: drop-shadow(0 0 24px fadeout(@color-main, 40%));
+}
+
+#login-form {
+    background: fadeout(#0f0c08, 15%);
+    border: 1px solid fadeout(@color-main, 50%);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 30px fadeout(#000, 50%), 0 0 40px fadeout(@color-main, 80%);
+}
+
+// ---------------------------------------------------------------------------
+// Email message body — dark warm background, force light text everywhere
+// Override inline dark text colors that HTML emails carry.
+// ---------------------------------------------------------------------------
+#messagebody,
+.message-part,
+.message-htmlpart {
+    background-color: @color-layout-content-background;
+    color: @color-font;
+}
+
+.message-htmlpart div.rcmBody {
+    background-color: @color-layout-content-background !important;
+    color: @color-font !important;
+
+    // Force all inline-styled text to light color
+    * {
+        color: @color-font !important;
+        background-color: transparent !important;
+    }
+
+    // Preserve link visibility in gold
+    a, a * {
+        color: @color-link !important;
+    }
+
+    // Preserve colored blockquote levels
+    blockquote { color: lighten(@color-main, 15%) !important; }
+    blockquote blockquote { color: lighten(@color-warning, 15%) !important; }
+    blockquote blockquote blockquote { color: lighten(@color-error, 15%) !important; }
+
+    // Let images render normally
+    img {
+        background-color: initial !important;
+    }
+}
+
+#messagecontframe {
+    background-color: @color-layout-content-background;
+}
+
+// ---------------------------------------------------------------------------
+// Toolbar subtle bottom glow
+// ---------------------------------------------------------------------------
+.toolbar {
+    border-bottom: 1px solid fadeout(@color-main, 82%);
+}
+
+// ---------------------------------------------------------------------------
+// Links — remove underline, rely on gold color
+// ---------------------------------------------------------------------------
+a {
+    text-decoration: none;
+}
+
+// ---------------------------------------------------------------------------
+// Scrollbar styling for webkit
+// ---------------------------------------------------------------------------
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: @color-scrollbar-track;
+}
+
+::-webkit-scrollbar-thumb {
+    background: @color-scrollbar-thumb;
+    border-radius: 4px;
+
+    &:hover {
+        background: lighten(@color-scrollbar-thumb, 10%);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Mobile optimizations — disable expensive visuals on small screens
+// ---------------------------------------------------------------------------
+@media screen and (max-width: 768px) {
+    // Disable shimmer animation for performance
+    .btn-primary:not(.btn-icon) {
+        animation: none;
+        background-size: auto;
+    }
+
+    // Simpler border radius on mobile
+    .btn:not(.btn-icon) {
+        border-radius: 12px;
+    }
+
+    #login-form {
+        border-radius: 10px;
+        padding: 1.5rem;
+    }
+
+    // Simpler task menu indicator on mobile
+    #taskmenu a.button.selected {
+        border-left: none;
+        border-bottom: 3px solid @color-main;
+    }
+}

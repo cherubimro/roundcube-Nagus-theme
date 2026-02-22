@@ -1,0 +1,277 @@
+/**
+ * Roundcube Webmail styles for the Nagus skin
+ *
+ * Ferengi-themed gold/amber/bronze palette — dripping with opulence.
+ *
+ * Based on the Elastic skin by The Roundcube Dev Team
+ * Licensed under Creative Commons Attribution-ShareAlike
+ * See http://creativecommons.org/licenses/by-sa/3.0/ for details.
+ */
+
+@color-main:                #d4a017;
+@color-main-dark:           darken(@color-main, 20%);
+@color-black:               #0f0c08;
+@color-font:                #d8ccb0;
+@color-link:                #e8b820;
+@color-link-hover:          lighten(@color-link, 15%);
+@color-border:              #2a2218;
+@color-error:               #cc2200;
+@color-success:             #d4a017;
+@color-warning:             #ff8c00;
+
+@color-black-shade-text:    #8a7a5a;
+@color-black-shade-border:  #2a2218;
+@color-black-shade-bg:      #1a1610;
+
+
+// Layout elements
+@color-layout-border:               @color-black-shade-border;
+@color-layout-header:               @color-font;
+@color-layout-sidebar-background:   #141008;
+@color-layout-list-background:      #141008;
+@color-layout-content-background:   #1a1610;
+@color-layout-header-background:    #120e08;
+@color-layout-footer-background:    #120e08;
+
+@color-layout-mobile-header-background: @color-layout-header-background;
+@color-layout-mobile-footer-background: @color-layout-header-background;
+
+// Task menu
+@color-taskmenu-background:                     #0a0806;
+@color-taskmenu-button:                         #b0a080;
+@color-taskmenu-button-selected:                @color-main;
+@color-taskmenu-button-action:                  @color-main;
+
+@color-taskmenu-button-selected-background:     #1a1408;
+@color-taskmenu-button-action-background:       transparent;
+
+@color-taskmenu-button-hover:                   @color-main;
+@color-taskmenu-button-selected-hover:          lighten(@color-main, 10%);
+@color-taskmenu-button-action-hover:            lighten(@color-main, 10%);
+
+@color-taskmenu-button-background-hover:        #1a1408;
+@color-taskmenu-button-action-background-hover: @color-taskmenu-button-background-hover;
+@color-taskmenu-button-logout:                  @color-error;
+@color-taskmenu-button-logout-hover:            lighten(@color-error, 10%);
+
+
+// Toolbar
+@color-toolbar-button:                  @color-font;
+@color-toolbar-button-background-hover: #201a10;
+
+@color-searchbar-background:            #141008;
+
+// Toolbar menu
+@color-menu-hover:               #0f0c08;
+@color-menu-hover-background:    @color-main;
+
+
+// Listings
+@color-list:                        @color-font;
+@color-list-selected:               #f0e0c0;
+@color-list-selected-background:    #2a2010;
+@color-list-flagged:                @color-error;
+@color-list-deleted:                fadeout(@color-font, 50%);
+@color-list-secondary:              @color-black-shade-text;
+@color-list-droptarget-background:  #2a2200;
+@color-list-focus-indicator:        @color-main;
+
+@color-list-border:                 #201a10;
+@color-list-badge:                  #0f0c08;
+@color-list-badge-background:       @color-main;
+@color-list-recent:                 lighten(@color-main, 10%);
+@color-list-recent-badge:           #0f0c08;
+@color-list-recent-badge-background: @color-main;
+
+@color-list-pagenav:                @color-black-shade-text;
+@color-list-icon:                   fadeout(@color-list-secondary, 25%);
+@color-list-unread-status:          @color-warning;
+
+@color-attachmentlist-border:       #2a2218;
+@color-attachmentlist-background:   #141008;
+
+// Drag-n-drop layer
+@color-drag-layer:                  @color-font;
+@color-drag-layer-background:       @color-taskmenu-background;
+@color-drag-layer-shadow:           #000;
+
+
+// Messages
+@color-message:                     @color-font;
+@color-message-border:              transparent;
+@color-message-background:          fadeout(@color-main, 92%);
+@color-message-text:                #0f0c08;
+@color-message-link:                @color-main;
+@color-message-link-font-weight:    normal;
+@color-message-information:         @color-main;
+@color-message-success:             @color-success;
+@color-message-warning:             @color-warning;
+@color-message-error:               @color-error;
+@color-message-loading:             @color-black-shade-text;
+@color-message-information-text:    @color-message-text;
+@color-message-success-text:        @color-message-text;
+@color-message-warning-text:        @color-message-text;
+@color-message-error-text:          #e0d8c0;
+@color-message-loading-text:        @color-font;
+@color-message-error-box:           @color-font;
+@color-message-information-box:     @color-font;
+@color-message-success-box:         @color-font;
+@color-message-warning-box:         @color-font;
+@color-message-error-box-background:        fadeout(@color-message-error, 75%);
+@color-message-information-box-background:  fadeout(@color-message-information, 85%);
+@color-message-success-box-background:      fadeout(@color-message-success, 85%);
+@color-message-warning-box-background:      fadeout(@color-message-warning, 80%);
+
+
+// Popovers (menus)
+@color-popover-shadow:              #000;
+@color-popover-separator:           @color-black-shade-text;
+@color-popover-separator-background: #1a1610;
+@color-popover-mobile-header:               #0f0c08;
+@color-popover-mobile-header-background:    @color-main-dark;
+@color-popover-mobile-dropbutton-background: #141008;
+
+// Dialogs
+@color-dialog-overlay-background:   fade(#000, 70%);
+@color-dialog-header:               @color-font;
+@color-dialog-header-border:        @color-border;
+
+
+@color-spinner-circle:              #2a2218;
+@color-spinner-item:                @color-main;
+
+
+// Forms
+@color-input:                       @color-font;
+@color-input-border:                #3a3020;
+@color-input-border-focus:          @color-main;
+@color-input-border-focus-shadow:   fadeout(@color-main, 75);
+@color-input-border-invalid:        @color-error;
+@color-input-border-invalid-shadow: fadeout(@color-error, 75);
+@color-input-addon-background:      #201a10;
+@color-recipient-input-border:      @color-input-border;
+@color-recipient-input-background:  #1a1610;
+@color-input-placeholder:           #6a5a3a;
+
+@color-checkbox:                    #3a3020;
+@color-checkbox-checked:            @color-main;
+@color-checkbox-checked-disabled:   darken(@color-main, 20%);
+@color-checkbox-focus:              @color-input-border-focus;
+@color-checkbox-focus-shadow:       @color-input-border-focus-shadow;
+
+@color-form-hint:                   @color-black-shade-text;
+
+@color-image-upload-background:     #1a1610;
+
+@color-btn-secondary:               @color-font;
+@color-btn-secondary-background:    #2a2218;
+@color-btn-primary:                 #0f0c08;
+@color-btn-primary-background:      @color-main;
+@color-btn-danger:                  #e0d8c0;
+@color-btn-danger-background:       @color-error;
+
+@color-quota-background:            #1a1610;
+@color-quota-text:                  @color-black-shade-text;
+@color-quota-value:                 @color-main;
+@color-quota-value-warning:         @color-error;
+
+@color-blockquote-background:       fadeout(#1a1610, 50%);
+@color-blockquote-0:                lighten(@color-main, 15%);
+@color-blockquote-1:                lighten(@color-warning, 15%);
+@color-blockquote-2:                lighten(@color-error, 15%);
+@color-blockquote-0-border:         @color-blockquote-0;
+@color-blockquote-1-border:         @color-blockquote-1;
+@color-blockquote-2-border:         @color-blockquote-2;
+
+@color-mail-signature:              @color-black-shade-text;
+@color-mail-headers:                @color-black-shade-text;
+
+@color-messagepart-border:          #2a2218;
+@color-messagepart-background:      #141008;
+
+@color-spellcheck-link:             @color-error;
+
+@color-table-border:                @color-layout-border;
+@color-table-selected:              @color-list-selected;
+@color-table-selected-background:   @color-list-selected-background;
+
+
+// Datepicker
+@color-datepicker-border:               @color-layout-border;
+@color-datepicker-font:                 @color-font;
+@color-datepicker-highlight:            @color-main;
+@color-datepicker-highlight-background: fadeout(@color-main, 80%);
+@color-datepicker-active:               #0f0c08;
+@color-datepicker-active-background:    @color-main;
+
+
+// HTML editor
+@color-editor-disabled-mask:            fadeout(#0f0c08, 40%);
+
+
+// Image tools
+@color-image-tools:                     #0f0c08;
+@color-image-tools-background:          fadeout(@color-main, 40%);
+@color-image-tools-hover:               fadeout(@color-main, 25%);
+
+
+// Scrollbars
+@color-scrollbar-thumb:     #3a3020;
+@color-scrollbar-track:     #120e08;
+
+
+// Dark mode colors — "deeper black" variant since base is already dark
+@color-dark-main:           darken(@color-main, 15%);
+@color-dark-background:     #080604;
+@color-dark-font:           #c8b890;
+@color-dark-border:         #2a2218;
+@color-dark-hint:           darken(@color-dark-font, 20%);
+@color-dark-information:    shade(@color-main, 30%);
+@color-dark-success:        shade(@color-success, 30%);
+@color-dark-warning:        shade(@color-warning, 30%);
+@color-dark-error:          shade(@color-error, 30%);
+
+@color-dark-list-selected:              @color-main;
+@color-dark-list-selected-background:   #1a1408;
+@color-dark-list-badge:                 @color-dark-font;
+@color-dark-list-badge-background:      #2a2218;
+@color-dark-list-deleted:               darken(@color-dark-hint, 15%);
+@color-dark-list-droptarget-background: #2a2200;
+@color-dark-list-border:                #120e08;
+
+@color-dark-input:                      @color-dark-font;
+@color-dark-input-border:               #3a3020;
+@color-dark-input-background:           @color-dark-background;
+@color-dark-input-focus:                lighten(@color-dark-font, 10%);
+@color-dark-input-border-focus:         @color-main;
+@color-dark-input-background-focus:     lighten(@color-dark-background, 3%);
+@color-dark-input-addon-background:     #1a1408;
+@color-dark-input-addon-background-focus: lighten(@color-dark-list-selected-background, 10%);
+@color-dark-checkbox:                   @color-dark-border;
+@color-dark-checkbox-checked:           @color-dark-main;
+
+@color-dark-btn:                        @color-dark-font;
+@color-dark-btn-primary-background:     @color-dark-main;
+@color-dark-btn-secondary-background:   @color-dark-border;
+@color-dark-btn-danger-background:      @color-dark-error;
+
+@color-dark-dialog-overlay-background:  fade(black, 80%);
+
+@color-dark-popover-background:         #080604;
+@color-dark-popover-border:             #2a2218;
+
+@color-dark-message-information:        @color-dark-information;
+@color-dark-message-success:            @color-dark-success;
+@color-dark-message-warning:            @color-dark-warning;
+@color-dark-message-error:              @color-dark-error;
+@color-dark-message-loading:            lighten(@color-dark-background, 8%);
+
+@color-dark-scrollbar-thumb:            darken(@color-main, 25%);
+@color-dark-scrollbar-track:            @color-dark-border;
+
+@color-dark-blockquote-0:               lighten(@color-main, 10%);
+@color-dark-blockquote-1:               lighten(@color-warning, 10%);
+@color-dark-blockquote-2:               lighten(@color-error, 10%);
+@color-dark-blockquote-0-border:        @color-dark-blockquote-0;
+@color-dark-blockquote-1-border:        @color-dark-blockquote-1;
+@color-dark-blockquote-2-border:        @color-dark-blockquote-2;
